@@ -1,0 +1,108 @@
+
+{
+    "manifest_version": 3,
+    "name": "AniPresence",
+    "version": "1.4.5",
+    "description": "Show your anime & manga on Discord, with your MyAnimeList right at your fingertips. Update episodes, scores and status on the spot.",
+
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "anipresence-custom@example.com",
+            "data_collection_permissions": {
+                "required": ["none"]
+        }
+    }
+},
+
+    "icons": {
+        "128": "icon.png"
+    },
+
+    "permissions": [
+        "tabs",
+        "storage"
+    ],
+
+    "host_permissions": [
+        "https://www.miruro.cx/*",
+        "https://miruro.cx/*",
+        "https://www.miruro.pw/*",
+        "https://miruro.pw/*",
+        "https://www.miruro.ws/*",
+        "https://miruro.ws/*",
+        "https://www.miruro.to/*",
+        "https://miruro.to/*",
+        "https://www.miruro.tv/*",
+        "https://miruro.tv/*",
+        "https://www.miruro.bz/*",
+        "https://miruro.bz/*",
+        "https://www.miruro.ru/*",
+        "https://miruro.ru/*",
+        "https://animetsu.net/*",
+        "https://animetsu.cc/*",
+        "https://animetsu.live/*",
+        "https://animetsu.bz/*",
+        "https://www.crunchyroll.com/*",
+        "https://crunchyroll.com/*",
+        "https://animepahe.pw/*",
+        "https://kwik.cx/*",
+        "https://strm.cx/*",
+        "http://127.0.0.1:5001/*"
+    ],
+
+    "background": {
+        "scripts": ["background.js"]
+    },
+
+    "action": {
+        "default_icon": "icon.png",
+        "default_popup": "dashboard.html"
+    },
+
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.miruro.cx/*",
+                "https://miruro.cx/*",
+                "https://www.miruro.pw/*",
+                "https://miruro.pw/*",
+                "https://www.miruro.ws/*",
+                "https://miruro.ws/*",
+                "https://www.miruro.to/*",
+                "https://miruro.to/*",
+                "https://www.miruro.tv/*",
+                "https://miruro.tv/*",
+                "https://www.miruro.bz/*",
+                "https://miruro.bz/*",
+                "https://www.miruro.ru/*",
+                "https://miruro.ru/*",
+                "https://animetsu.net/*",
+                "https://animetsu.cc/*",
+                "https://animetsu.live/*",
+                "https://animetsu.bz/*",
+                "https://www.crunchyroll.com/*",
+                "https://crunchyroll.com/*",
+                "https://animepahe.pw/*",
+                "https://kwik.cx/*",
+                "https://strm.cx/*",
+                "http://127.0.0.1:5001/*"
+            ],
+            "js": [
+                "helpers.js",
+                "config.js",
+                "content.js"
+            ]
+        },
+        {
+            "matches": [
+                "https://kwik.cx/*",
+                "https://strm.cx/*"
+            ],
+            "js": [
+                "helpers.js",
+                "iframes.js"
+            ],
+            "all_frames": true
+        }
+    ]
+}

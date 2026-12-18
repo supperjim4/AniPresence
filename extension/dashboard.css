@@ -1,0 +1,1051 @@
+/* =====================================================================
+   order: themes -> global -> header -> discord strip -> modals
+   (detail + account) -> controls/dropdown -> poster grid -> footer
+   ===================================================================== */
+
+/* ========== Themes ========== */
+:root {                         /* default */
+    --bg:          #EEEFF6;
+    --surface:     #DEDEED33;
+    --text:        #232443;
+    --text-muted:  #797BB9;
+    --pill:        #DEDEED;
+    --btn:         #BCBDDC;
+    --btn-hover:   #9B9CCA;
+    --icon:        #353664;
+    --menu:        #FAFAFD;
+    --menu-hover:  #EEEFF6;
+}
+
+body.dark {                     /* dark values */
+    --bg:          #121221;
+    --surface:     #232443;
+    --text:        #EEEFF6;
+    --text-muted:  #9B9CCA;
+    --pill:        #353664;
+    --btn:         #464886;
+    --btn-hover:   #585BA7;
+    --icon:        #DEDEED;
+    --menu:        #232443;
+    --menu-hover:  #353664;
+}
+
+
+/* ========== GLOBAL ========== */
+body {                              /* entire <body> tag*/
+    width: 400px;
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto", sans-serif;
+    background: var(--bg);
+    transition: background 0.2s ease;   /* fade when switching theme */
+    animation: pop-in 0.22s ease;   /* gentle fade + rise when the popup opens */
+}
+
+@keyframes pop-in {
+    from { opacity: 0; transform: translateY(6px); }    /* start state */
+    to   { opacity: 1; transform: translateY(0); }      /* end state */
+}
+
+@keyframes modal-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modal-risedown {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes modal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes modal-fadeout {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+/* ========== VIEWS (view-swapping) ========== */
+.hidden {
+    display: none;          /* removes the element from layout entirely (no leftover gap) */
+}
+
+.view-detail {
+    padding: 0 14px;        /* match the side spacing of the strip/panel */
+}
+
+.back-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--btn);
+    color: var(--icon);
+    font-size: 22px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.back-btn:hover {
+    background-color: var(--btn-hover);
+}
+
+.back-btn:active {
+    transform: scale(0.92);
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;                              /* cover the whole popup */
+    background: rgba(18, 18, 33, 0.45);    /* the dim */
+    backdrop-filter: blur(4px);            /* the blur */
+
+    display: flex;                         /* these 3 lines center the card */
+    align-items: center;
+    justify-content: center;
+    z-index: 100;                          /* float above everything else */
+    animation: modal-fade 0.15s ease;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-overlay.closing {
+    animation: modal-fadeout 0.15s ease forwards;
+}
+
+.modal-card {
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 16px;
+    width: 85%;
+    max-height: 85%;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: modal-rise 0.15s ease;
+    scrollbar-gutter: stable;
+}
+
+.modal-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-card::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 14px 0;             /* inset so thumb doesnt reach into corners */
+}
+
+.modal-card::-webkit-scrollbar-thumb {
+    background: var(--btn);
+    border-radius: 25px;
+}
+
+.modal-card::-webkit-scrollbar-thumb:hover {
+    background: var(--btn-hover);
+}
+
+.modal-overlay.closing .modal-card {
+    animation: modal-risedown 0.15s ease forwards;
+}
+
+/* ----- detail content ----- */
+.detail-hero {
+    display: flex;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.detail-cover {
+    width: 92px;
+    height: 120px;
+    flex: none;                 /* don't let the cover shrink */
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--btn);     /* placeholder colour while the image loads */
+}
+
+.detail-titles {
+    min-width: 0;               /* lets long titles wrap/ellipsis instead of overflowing */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;   /* titles at the top, pills pinned to the cover's base */
+}
+
+.detail-title {
+    font-size: 16px;
+    font-weight: 900;
+    margin: 0;
+    color: var(--text);
+    line-height: 1.25;
+}
+
+.detail-romaji,
+.detail-kanji {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 2px 0 0;
+}
+
+.detail-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.detail-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 900;
+    background: var(--pill);
+    color: var(--icon);
+    padding: 3px 8px;
+    border-radius: 25px;
+}
+
+.detail-pill .material-symbols-outlined {
+    font-size: 11px;
+    color: #F5C518;             /* gold star, same as the strip */
+    font-variation-settings: 'FILL' 1;
+}
+
+.detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+/* grouped "edit zone" panel */
+.detail-stats {
+    background: var(--pill);        /* soft lavender surface (was near-white --menu) */
+    border-radius: 12px;
+    padding: 2px 12px;
+    margin-top: 14px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+}
+
+/* two classes beat .stat-row's display:flex, so forcefully hide */
+.stat-row.hidden {
+    display: none;
+}
+
+.stat-row + .stat-row {
+    border-top: 1px solid rgba(121, 123, 185, 0.18);   /* hairline divider between rows */
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--icon);
+}
+
+.ep-stepper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ep-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: var(--btn);
+    color: var(--icon);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+/* two classes beat Google's single-class .material-symbols-outlined (24px default) */
+.ep-btn.material-symbols-outlined {
+    font-size: 18px;
+    line-height: 1;     /* kill the icon font's built-in line-height so it centres */
+}
+
+.ep-btn:hover {
+    background: var(--btn-hover);
+}
+
+.ep-btn:active {
+    transform: scale(0.9);
+}
+
+.detail-progress {
+    min-width: 46px;
+    text-align: center;
+    font-weight: 900;               /* match the dropdown values so all the row values look the same */
+    color: var(--text);
+}
+
+.detail-countdown {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--text);
+}
+
+/* reusable custom dropdown (same look as the controls status dropdown) */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--text);
+    padding: 0;
+    transition: opacity 0.15s ease;
+}
+
+.dropdown-btn:hover {
+    opacity: 0.67;
+}
+
+.dropdown-btn .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;                       /* anchor to the right (dropdown sits on the row's right edge) */
+    margin: 6px 0 0;
+    padding: 4px;
+    list-style: none;
+    background: var(--menu);
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(35, 36, 67, 0.18);
+    z-index: 10;
+    min-width: 120px;
+    max-height: 180px;              /* long menus (score 0-10) scroll instead of overflowing the card */
+    overflow-y: auto;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+/* match the inset scrollbar of the other menus */
+.dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dropdown-menu::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 8px 0;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background: var(--btn);
+    border-radius: 25px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb:hover {
+    background: var(--btn-hover);
+}
+
+.dropdown.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-menu li:hover {
+    background-color: var(--menu-hover);
+    font-weight: 900;
+}
+
+
+.detail-synopsis {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin: 12px 0 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.detail-synopsis.expanded {
+    -webkit-line-clamp: unset;
+}
+
+.synopsis-toggle {
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    padding: 4px 0 0;
+    transition: opacity 0.15s ease;
+}
+
+.synopsis-toggle:hover {
+    opacity: 0.67;
+}
+
+.detail-mal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--btn);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.detail-mal:hover {
+    background: var(--btn-hover);
+}
+
+.detail-mal:active {
+    transform: scale(0.98);
+}
+
+
+/* ========== ACCOUNT MODAL ========== */
+.account-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 6px 0 14px;
+}
+
+.account-avatar {
+    color: var(--btn);
+    font-size: 52px;            /* big account_circle as the avatar */
+    font-variation-settings: 'FILL' 1;
+}
+
+.account-name {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--text);
+}
+
+.account-connected {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.account-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #59D97F;        /* green "connected" dot */
+}
+
+.account-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.account-stat {
+    background: var(--pill);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.account-stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.account-stat-value {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--text);
+    margin-top: 2px;
+}
+
+.account-disconnect {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--btn);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.account-disconnect:hover { background: var(--btn-hover); }
+.account-disconnect:active { transform: scale(0.98); }
+.account-disconnect .material-symbols-outlined { font-size: 16px; }
+
+/* signed-out state */
+.account-out {
+    text-align: center;
+    padding: 14px 10px 8px;
+}
+
+.account-empty-icon {
+    font-size: 30px;
+    color: var(--text-muted);
+    background: var(--pill);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 12px;
+}
+
+/* two classes beat Google's .material-symbols-outlined { display: inline-block }, so flex actually applies and the glyph centres */
+.account-empty-icon.material-symbols-outlined {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.account-empty-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.account-empty-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    max-width: 240px;
+    margin: 0 auto 16px;
+}
+
+.account-connect {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    border-radius: 10px;
+    background: #2E51A2;        /* MAL brand blue */
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.account-connect:hover { filter: brightness(1.1); }
+.account-connect:active { transform: scale(0.98); }
+.account-connect .material-symbols-outlined { font-size: 16px; }
+
+
+/* ========== HEADER ========== */
+.topbar {
+    display: flex;                  /* by default, divs are vertical. this makes it horizontal */
+    justify-content: space-between; /* shoves icons right. in a flex row, this controls spacing along the row */
+    align-items: center;            /* vertical position */
+    padding: 10px 14px;             /* padding: top-bottom and left-right*/
+}
+
+.brand {
+    display: flex;          /* flex: div becomes a shelf, everything in it is horizontal*/
+    align-items: baseline;  /* line up the text bottoms (title baseline)*/
+    gap: 3px;
+}
+
+h1 {
+    font-weight: 900;
+    font-size: 22px;
+    margin: 0;                          /* h1 has big default margins so we remove */
+    color: var(--text);
+}
+
+.version {
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--text);
+    opacity: 0.55;
+    position: relative;
+    top: 4px;               /* push a bit down from the top */
+}
+
+.icons {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--btn);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.icon-btn:hover {
+    background-color: var(--btn-hover);
+}
+
+.icon-btn:active {
+    transform: scale(0.92);
+}
+
+.theme-btn {
+    background-color: var(--pill);
+}
+
+.theme-btn:hover {
+    background-color: var(--btn);
+}
+
+.icon-btn.material-symbols-outlined {
+    color: var(--icon);
+    font-size: 22px;
+    font-variation-settings: 'FILL' 0;  /*profile and gear icons*/
+}
+
+.theme-btn.material-symbols-outlined {
+    font-size: 22px;
+    font-variation-settings: 'FILL' 1;
+}
+
+
+/* ========== DC STRIP ========== */
+.discord-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background-color: var(--surface);
+    border-radius: 12px;            /* rounded corners */
+    padding: 11px;                  /* inner part so content isnt jammed to the edge */
+    margin: 0 14px 14px;            /* top 0, sides 14, bottom 14 */
+    box-shadow: 0 3px 10px rgba(35, 36, 67, 0.08);
+    cursor: default;
+    min-height: 53px;               /* reserve cover height so the strip doesnt resize between idle/playing */
+}
+
+.strip-info {
+    flex: 1;                        /* grow to fill the middle */
+}
+
+.strip-meta {
+    display: flex;
+    gap: 5px;
+}
+
+.strip-cover {
+    width: 40px;
+    height: 53px;
+    border-radius: 8px;
+    object-fit: cover;          /* crop image to fill without stretching*/
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.strip-cover:hover {
+    transform: scale(1.05);
+}
+
+.strip-cover:not([src]) {
+    visibility: hidden;
+}
+
+.strip-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--text);
+    margin: 0 0 2px 0;
+}
+
+.strip-subtitle {
+    font-size: 9px;
+    font-weight: 900;
+    color: var(--text-muted);
+    margin: 0 0 5px 0;
+}
+
+.strip-pill {
+    min-width: 38px;
+    height: 17px;
+    padding: 0 7px;
+    box-sizing: border-box;     /* padding counts INSIDE the width, not added on top */
+    background-color: var(--pill);
+    border-radius: 25px;
+    font-size: 9px;
+    font-weight: 900;
+    color: var(--text-muted);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.strip-pill .material-symbols-outlined {
+    font-size: 11px;
+    color: #F5C518;                     /* gold star (accent, same in both themes) */
+    font-variation-settings: 'FILL' 1;  /* solid, not outline */
+}
+
+.strip-status {
+    background-color: #59D97F;          /* green accent, same in both themes */
+    color: #F0F1F7;
+    font-weight: 900;
+    font-size: 12px;
+    border-radius: 25px;
+    padding: 5px 13px;
+    cursor: default;
+}
+
+
+/* ========== PANEL ========== */
+.panel {
+    background-color: var(--surface);
+    border-radius: 12px;            /* rounded corners */
+    padding: 11px;                  /* inner part so content isnt jammed to the edge */
+    margin: 0 14px;                 /* 0=top/bottom, 14=left/right */
+    box-shadow: 0 3px 10px rgba(35, 36, 67, 0.08);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;     /* status to the left, mode to the right */
+    align-items: center;
+}
+
+.status-wrap {
+    position: relative;     /* anchor point for menu */
+}
+
+.status-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--text);
+    padding: 0;
+    transition: opacity 0.15s ease;
+}
+
+.status-select:hover {
+    opacity: 0.67;
+}
+
+.status-select .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+.status-menu {                  /* pattern: position: relative wrapper with position: absolute child */
+    position: absolute;         /* float instead of pushing grid down */
+    top: 100%;                  /* start below button */
+    left: 0;
+    margin: 6px 0 0;
+    padding: 4px;
+    list-style: none;           /* get rid of bullet points */
+    background: var(--menu);
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(35, 36, 67, 0.18);
+    z-index: 10;
+    min-width: 100px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+.status-wrap.open .status-menu {    /* status menu inside element */
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0)
+}
+
+.status-menu li {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.status-menu li:hover {
+    background-color: var(--menu-hover);
+    font-weight: 900;
+}
+
+.mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;               /* gap between icon and word */
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--text);
+    padding: 0;
+    transition: opacity 0.15s ease;
+}
+
+.mode-switch:hover {
+    opacity: 0.67;
+}
+
+.mode-switch .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+}
+
+.mode-switch.manga .material-symbols-outlined {
+    transform: rotate(180deg);
+}
+
+.grid {
+    display: grid;      /* turn box into */
+    grid-template-columns: repeat(4, 1fr);      /* 4 cols*/
+    gap: 10px;
+    margin-top: 10px;
+    align-content: start;           /* keep rows packed at the top, dont stretch them apart */
+    min-height: 330px;
+    max-height: 330px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+}
+
+.grid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.grid::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 8px 0;              /* inset so the thumb doesnt run to the very top/bottom */
+}
+
+.grid::-webkit-scrollbar-thumb {
+    background: var(--btn);
+    border-radius: 25px;
+}
+
+.grid::-webkit-scrollbar-thumb:hover {
+    background: var(--btn-hover);
+}
+
+.poster {
+    position: relative;     /* anchor for the overlay (same trick as .status-wrap) */
+    aspect-ratio: 3/4;
+    border-radius: 8px;
+    overflow: hidden;       /* clips the zoom + overlay to the rounded corners */
+    cursor: pointer;
+}
+
+.poster-img {
+    width: 100%;            /* fill the wrapper */
+    height: 100%;
+    object-fit: cover;      /* crop to fill without stretching */
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.poster:hover .poster-img {
+    transform: scale(1.08); /* gentle zoom on hover */
+}
+
+.poster-overlay {
+    position: absolute;     /* floats over the image (same as .status-menu) */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 8px 8px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent); /* dark fade so white text stays readable */
+    color: #ffffff;
+
+    opacity: 0;             /* hidden until hover */
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.poster:hover .poster-overlay {
+    opacity: 1;             /* fade + slide up in */
+    transform: translateY(0);
+}
+
+.poster-title {
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.2;
+
+    display: -webkit-box;           /* clamp long titles to 3 lines */
+    -webkit-line-clamp: 3;          /* ... */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.poster-meta {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: 3px;
+}
+
+
+/* ========== FOOTER ========== */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding: 0 25px;
+}
+
+/* ========== SETTINGS ========== */
+.settings-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--text);
+    margin: 6px 0 12px;
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 0;
+}
+
+.settings-row + .settings-row {
+    border-top: 1px solid rgba(121, 123, 185, 0.18);   /*divider (immediately after, at the same level)*/
+}
+
+.settings-label {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--text);
+}
+
+/* toggle */
+.toggle {
+    width: 38px;
+    height: 22px;
+    flex: none;
+    border: none;
+    border-radius: 25px;
+    background: var(--btn);
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    transition: background-color 0.2s ease;
+}
+
+.toggle-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.2s ease;
+}
+
+.toggle.on {
+    background: #59D97F;                /* on = green (ghost active) */
+}
+
+.toggle.on .toggle-knob {
+    transform: translateX(16px);        /* slide the knob to the right */
+}
+
+.update-btn {
+    border: none;
+    background: var(--btn);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.update-btn:hover {
+    background: var(--btn-hover);
+}
+
+.github {
+    color: var(--text);            /* the svg uses fill="currentColor", so it follows this */
+    transition: transform 0.15s ease;
+    margin-bottom: 8px;
+}
+
+.github:hover {
+    transform: scale(1.08);
+}
+
+.github:active {
+    transform: scale(0.98)
+}
